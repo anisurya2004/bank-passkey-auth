@@ -1,0 +1,9 @@
+node_modules/
+*.log
+npm-debug.log*
+.env
+server/bank.db
+server/bank.db-journal
+.DS_Store
+server/.env
+server/node_modules/

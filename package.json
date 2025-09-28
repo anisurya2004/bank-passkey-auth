@@ -1,0 +1,22 @@
+{
+  "name": "bank-passkey-auth",
+  "version": "1.0.0",
+  "description": "Phishing-resistant MFA for banking using WebAuthn/FIDO2 Passkeys",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "cd server && node server.js",
+    "dev": "cd server && nodemon server.js"
+  },
+  "keywords": [
+    "webauthn",
+    "fido2",
+    "passkey",
+    "banking",
+    "mfa"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

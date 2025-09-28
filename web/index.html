@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Bank - Passkey Authentication</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Secure Bank</h1>
+            <p>Phishing-resistant authentication with WebAuthn/FIDO2</p>
+        </header>
+
+        <main>
+            <!-- Registration Section -->
+            <section id="register-section" class="card">
+                <h2>Register New Account</h2>
+                <div class="form-group">
+                    <label for="register-username">Username:</label>
+                    <input type="text" id="register-username" placeholder="Enter username">
+                </div>
+                <button id="register-btn" class="btn btn-primary">Create Account & Register Passkey</button>
+                <div id="register-status" class="status"></div>
+            </section>
+
+            <!-- Login Section -->
+            <section id="login-section" class="card">
+                <h2>Login</h2>
+                <div class="form-group">
+                    <label for="login-username">Username:</label>
+                    <input type="text" id="login-username" placeholder="Enter username">
+                </div>
+                <button id="login-btn" class="btn btn-primary">Login with Passkey</button>
+                <div id="login-status" class="status"></div>
+            </section>
+
+            <!-- Payment Section -->
+            <section id="payment-section" class="card" style="display: none;">
+                <h2>Make Payment</h2>
+                <div class="form-group">
+                    <label for="payment-amount">Amount (₹):</label>
+                    <input type="number" id="payment-amount" placeholder="Enter amount" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="payment-payee">Payee:</label>
+                    <input type="text" id="payment-payee" placeholder="Enter payee name">
+                </div>
+                <button id="payment-btn" class="btn btn-success">Initiate Payment</button>
+                <div id="payment-status" class="status"></div>
+
+                <!-- Number Matching (shown when needed) -->
+                <div id="number-match-section" style="display: none;">
+                    <h3>Security Verification Required</h3>
+                    <div class="number-display">
+                        <p>Enter this number to continue:</p>
+                        <div id="display-number" class="number-code"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="number-input">Enter the number:</label>
+                        <input type="text" id="number-input" placeholder="Enter 4-digit code" maxlength="4">
+                    </div>
+                    <button id="verify-number-btn" class="btn btn-warning">Verify Number</button>
+                </div>
+            </section>
+
+            <!-- User Info Section -->
+            <section id="user-info" class="card" style="display: none;">
+                <h3>Account Information</h3>
+                <p>Logged in as: <strong id="current-user"></strong></p>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>🛡️ Protected by WebAuthn/FIDO2 Passkeys</p>
+            <p>Dynamic transaction linking ensures phishing resistance</p>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
