@@ -148,8 +148,17 @@ app.post('/api/register/finish', async (req, res) => {
     const transportsText = JSON.stringify(credential.response?.transports || []);
     db.createCredential(user.id, credentialID, credentialPublicKey, counter, aaguid, transportsText);
 
+    // --- LOG: registration success (for demo/ppt) ---
+    try {
+      console.log(`[REGISTER] User=${user.username}, credID=${toB64u(credentialID)}, verified=${verification.verified}`);
+    } catch (e) {
+      console.log('[REGISTER] stored credential (unable to stringify credID)');
+    }
+
     currentChallenges.delete(username);
 
+    const after = db.getUserCredentials(user.id).map(c => toB64u(toBufferFromAnyId(c.credential_id)));
+    console.log('Register finish → stored credIDs for', user.username, after);
 
     return res.json({ verified: true });
   } catch (err) {
@@ -226,6 +235,13 @@ app.post('/api/auth/finish', async (req, res) => {
       verification.authenticationInfo.newCounter
     );
 
+    // --- LOG: login success (for demo/ppt) ---
+    try {
+      console.log(`[LOGIN] User=${user.username}, verified=${verification.verified}, newCounter=${verification.authenticationInfo.newCounter}`);
+    } catch (e) {
+      console.log('[LOGIN] verification succeeded (unable to stringify details)');
+    }
+
     const sessionId = require('crypto').randomBytes(32).toString('base64url');
     db.createSession(sessionId, user.id);
     res.cookie('sid', sessionId, {
@@ -237,6 +253,7 @@ app.post('/api/auth/finish', async (req, res) => {
     });
 
     currentChallenges.delete(username);
+    
     return res.json({ verified: true, userId: user.id });
   } catch (err) {
     console.error('Authentication finish error:', err);
@@ -381,6 +398,14 @@ app.post('/api/txn/finish', requireAuth, async (req, res) => {
     );
 
     db.approveTransaction(challengeData.txnId);
+
+    // --- LOG: transaction approved (for demo/ppt) ---
+    try {
+      console.log(`[TRANSACTION] UserID=${req.userId}, amount=${challengeData.amount}, payee=${challengeData.payee}, verified=${verification.verified}, txnId=${challengeData.txnId}`);
+    } catch (e) {
+      console.log('[TRANSACTION] approved (unable to stringify details)');
+    }
+
     currentChallenges.delete(req.userId);
 
     return res.json({
